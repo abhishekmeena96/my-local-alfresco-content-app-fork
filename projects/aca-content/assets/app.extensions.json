@@ -216,7 +216,36 @@
                 "title": "APP.BROWSE.TRASHCAN.SIDENAV_LINK.LABEL",
                 "description": "APP.BROWSE.TRASHCAN.SIDENAV_LINK.TOOLTIP",
                 "route": "trashcan"
+              },
+
+
+              {
+                "_comment":"This is my custom item for checking and testing added on 27-May-2026",
+                "id": "app.navbar.myCustomPage",
+                "order": 850,
+                "title": "APP.BROWSE.MY_CUSTOM.SIDENAV_LINK.LABEL",
+                "description": "APP.BROWSE.MY_CUSTOM.SIDENAV_LINK.TOOLTIP",
+                "route": "my-custom-page-one"
+              },  
+              {
+                "_comment":"This is my custom page 2 item for checking and testing added on 27-May-2026",
+                "id": "app.navbar.myCustomPage2",
+                "order": 851,
+                "title": "APP.BROWSE.MY_CUSTOM_2.SIDENAV_LINK.LABEL",
+                "description": "APP.BROWSE.MY_CUSTOM_2.SIDENAV_LINK.TOOLTIP",
+                "route": "my-custom-page-two"
+              },
+              {
+                "_comment":"This is my custom page 3 item for checking and testing added on 01-Jun-2026",
+                "id": "app.navbar.myCustomPage3",
+                "order": 852,
+                "title": "APP.BROWSE.MY_CUSTOM_3.SIDENAV_LINK.LABEL",
+                "description": "APP.BROWSE.MY_CUSTOM_3.SIDENAV_LINK.TOOLTIP",
+                "route": "my-custom-page-three"
               }
+
+
+
             ]
           }
         ]

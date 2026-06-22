@@ -1,4 +1,6 @@
+
 <div class="aca-sidenav">
+  <!-- //header -->
   <app-sidenav-header (toggleNavBar)="toggleClick()" />
 
   <div class="aca-sidenav__section">
@@ -18,3 +20,23 @@
     </div>
   </div>
 </div>
+
+
+
+
+<!-- 
+<ng-container>   →  no HTML element created in DOM
+                 →  just a logical wrapper
+                 →  used with *ngIf or *ngFor -->
+
+
+<!-- 
+app.extensions.json    ←  you add/remove items HERE
+        ↓
+AppExtensionService    ←  reads JSON
+        ↓
+groups[] in sidenav    ←  stores items
+        ↓
+*ngFor in HTML         ←  renders items
+        ↓
+expand-menu            ←  shows each item in UI -->

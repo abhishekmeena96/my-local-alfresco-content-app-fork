@@ -101,3 +101,118 @@ export class SidenavComponent implements OnInit {
     this.setNavBarMode();
   }
 }
+
+
+
+
+// ViewEncapsulation:
+// controls how CSS works in component
+
+// ViewEncapsulation.None
+// → CSS is GLOBAL
+// → affects whole app
+
+// ViewEncapsulation.Emulated (default)
+// → CSS is SCOPED
+// → only affects this component
+
+
+
+// DestroyRef:
+// Angular feature
+// when component is destroyed (closed/navigated away)
+// → automatically stops all subscriptions
+// → prevents memory leaks
+// Component Created
+//        ↓
+// Subscribe to Store
+//        ↓
+// Store emits 100 values
+//        ↓
+// Store emits 1000 values
+//        ↓
+// User navigates another page
+//        ↓
+// Component Destroyed
+//        ↓
+// Subscription Unsubscribed
+
+
+
+
+
+// like:
+// you leave a room
+// → lights turn off automatically
+
+
+// DynamicExtensionComponent:
+// NOT an interface — it is a COMPONENT
+// used in HTML template:
+// <adf-dynamic-component [id]="item.component" />
+// → loads custom component by ID
+// → used for search navbar item
+
+
+// Summary:
+// DynamicExtensionComponent → ADF component (loads custom components)
+// NavBarGroupRef            → interface (defines group shape)
+// NavBarLinkRef             → interface (defines item shape)
+
+
+
+
+// Store from NgRx:
+// Store = central storage of app state
+//       = like a database in browser memory
+
+// example:
+// Store holds:
+// → is sidebar open or closed?
+// → who is logged in?
+// → what is selected?
+// → current page?
+
+// Simple analogy:
+// Store = whiteboard in office
+//       → everyone can read it
+//       → everyone can update it
+//       → always has latest info
+
+// AppStore:
+// interface that defines SHAPE of the store
+// → what data is inside store
+
+// example:
+// AppStore = {
+//   navigation: { ... },
+//   user: { ... },
+//   sideNav: { ... }  ← sidebar state lives here
+// }
+
+// getSideNavState:
+// selector = a function that READS from store
+// → specifically reads sidebar state
+
+// getSideNavState reads:
+// → is sidebar expanded or collapsed?
+// → when state changes → notify SidenavComponent
+// → SidenavComponent reloads groups[]
+
+// Simple flow:
+// Store has sideNav state
+//         ↓
+// getSideNavState reads it
+//         ↓
+// SidenavComponent reacts
+//         ↓
+// reloads sidebar items
+
+// Why reload when state changes?
+// example:
+// user logs in  → permissions change
+//               → some items should show/hide
+//               → store updates
+//               → getSideNavState fires
+//               → groups[] reloaded
+//               → sidebar updates

@@ -41,9 +41,12 @@ export class SidenavHeaderComponent implements OnInit {
   private readonly appService = inject(AppService);
   private readonly appSettings = inject(AppSettingsService);
   private readonly appExtensions = inject(AppExtensionService);
-
   private readonly destroyRef = inject(DestroyRef);
-
+  
+  //readonly mean cannot be change after creation
+  // it has not used it on Constructor  (constructor is the old way)
+  // constructor(private app: AppService) {}
+  
   appName = this.appSettings.appName;
   logoUrl = this.appSettings.appLogoUrl;
   landingPage = this.appSettings.landingPage;
@@ -56,9 +59,7 @@ export class SidenavHeaderComponent implements OnInit {
   private readonly toggleNavbarButton!: ElementRef<HTMLButtonElement>;
 
   ngOnInit() {
-    this.appExtensions
-      .getHeaderActions()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+    this.appExtensions.getHeaderActions().pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((actions) => {
         this.actions = actions;
       });
@@ -69,3 +70,41 @@ export class SidenavHeaderComponent implements OnInit {
     });
   }
 }
+
+// this.appExtensions.getHeaderActions()
+// ask appExtensions service →
+// "give me toolbar action buttons"
+// → returns Observable (list of actions)
+
+// .pipe(takeUntilDestroyed(this.destroyRef))
+// when component is destroyed →
+// automatically stop listening →
+// prevents memory leak
+
+// this.appService.toggleAppNavBar$
+// listen to AppService →
+// whenever sidebar is toggled anywhere →
+// this Observable fires
+
+// .pipe(takeUntilDestroyed(this.destroyRef))
+// same as line 2 →
+// component destroyed →
+// stop listening automatically
+
+
+// .subscribe(() => {
+//   setTimeout(() => {
+//     this.toggleNavbarButton.nativeElement.focus();
+//   });
+// });
+// sidebar toggled →
+// wait tiny moment (setTimeout) →
+// focus toggle button →
+// keyboard users know where they are
+
+
+// ngOnInit runs on startup
+//       ↓
+// Step 1 → get toolbar actions → save → show in HTML
+//       ↓
+// Step 2 → listen for sidebar toggle → focus button

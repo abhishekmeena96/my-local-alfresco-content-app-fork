@@ -26,6 +26,8 @@ import { Component, ViewEncapsulation, inject } from '@angular/core';
 import { AppService } from '@alfresco/aca-shared';
 import { MatIconRegistry } from '@angular/material/icon';
 import { RouterOutlet } from '@angular/router';
+//render 
+// import { CustomSidebar } from './custom-sidebar/custom-sidebar';
 
 @Component({
   selector: 'app-root',
@@ -33,7 +35,7 @@ import { RouterOutlet } from '@angular/router';
   styleUrls: ['./app.component.scss'],
   encapsulation: ViewEncapsulation.None,
   standalone: true,
-  imports: [RouterOutlet]
+  imports: [RouterOutlet ]
 })
 export class AppComponent {
   private readonly appService = inject(AppService);

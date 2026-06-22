@@ -62,6 +62,7 @@ export function provideContentAppExtensions(): EnvironmentProviders[] {
   return [
     provideAppInitializer(() => {
       const service = inject(AppExtensionService);
+      
       return service.load();
     })
   ];
@@ -239,11 +240,33 @@ export class AppExtensionService implements RuleContext {
       .sort(sortByOrder);
   }
 
+// //
+// This function does 4 jobs:
+// Job 1 → FILTER
+// → removes disabled items
+// → removes hidden items (rules)
+
+// Job 2 → SORT
+// → puts items in correct order
+// → 100, 200, 300...
+
+// Job 3 → CONVERT
+// → route: "personal-files"
+// → url: "/personal-files"
+
+// Job 4 → CLEAN
+// → removes empty groups
+// → reduceEmptyMenus
+// //
+
+
+
   getApplicationNavigation(elements): Array<NavBarGroupRef> {
     return elements
       .filter((group) => this.filterVisible(group))
+
       .map((group) => ({
-        ...group,
+        ...group, // this is called spread opertor  . const group = [1,2,3,4]  , const newnumers=[...group] (means:-All properties are copied.)
         items: (group.items || [])
           .filter((entry) => !entry.disabled)
           .filter((item) => this.filterVisible(item))
@@ -287,7 +310,8 @@ export class AppExtensionService implements RuleContext {
 
             if (!item.click) {
               const routeRef = this.extensions.getRouteById(item.route);
-              const url = `/${routeRef ? routeRef.path : item.route}`;
+              const url = `/${routeRef ? routeRef.path : item.route}`; //  Ternary operator (? :) / short form of If Else
+
               return {
                 ...item,
                 url
@@ -484,13 +508,27 @@ export class AppExtensionService implements RuleContext {
     );
   }
 
+
+// 1. gets all actions from _headerActions
+// 2. removes hidden actions (filter)
+// 3. if menu type → also filters its children
+// 4. checks disabled rules
+// 5. sorts in correct order
+// 6. removes empty menus
+// 7. removes extra separators
+
+
+
+
+
+
   getAllowedContextMenuActions(): Observable<Array<ContentActionRef>> {
     return this._contextMenuActions.pipe(map((contextMenuActions) => (!this.selection.isEmpty ? this.getAllowedActions(contextMenuActions) : [])));
   }
 
   copyAction(action: ContentActionRef): ContentActionRef {
     return {
-      ...action,
+      ...action, 
       children: (action.children || []).map((child) => this.copyAction(child))
     };
   }

@@ -216,6 +216,53 @@
                     "SECOND_TEXT": "Empty Trash to permanently delete items."
                 }
             },
+
+            "MY_CUSTOM":{
+                "_comment": "Added by me on 27-05-2026 for testing",
+                "TITLE": "My Custom Pages",
+                "SIDENAV_LINK": {
+                    "LABEL": "My Custom Page",
+                    "TOOLTIP": "View my custom page"
+                },
+                "EMPTY_STATE": {
+                    "TITLE": "My Custom Page is empty",
+                    "FIRST_TEXT": "This is my custom page.",
+                    "SECOND_TEXT": "Add content to see it here."
+                }
+            },
+
+            
+            "MY_CUSTOM_2":{
+                "_comment": "Added by me on 27-05-2026 for testing",
+                "TITLE": "My Custom Pages 2",
+                "SIDENAV_LINK": {
+                    "LABEL": "My Custom Page 2",
+                    "TOOLTIP": "View my custom page2"
+                },
+                "EMPTY_STATE": {
+                    "TITLE": "My Custom Page 2 is empty",
+                    "FIRST_TEXT": "This is my custom page 2.",
+                    "SECOND_TEXT": "Add content to see it here."
+                }
+            },
+
+            "MY_CUSTOM_3":{
+                "_comment": "Added by me on 01-06-2026 for testing",
+                "TITLE": "My Custom Pages 3",
+                "SIDENAV_LINK": {
+                    "LABEL": "My Custom Page 3",
+                    "TOOLTIP": "View my custom page3"
+                },
+                "EMPTY_STATE": {
+                    "TITLE": "My Custom Page 3 is empty",
+                    "FIRST_TEXT": "This is my custom page 3.",
+                    "SECOND_TEXT": "Add content to see it here."
+                }
+            },
+
+
+            
+
             "ABOUT": {
                 "TITLE": "About"
             },

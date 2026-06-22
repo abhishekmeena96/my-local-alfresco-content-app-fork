@@ -45,6 +45,13 @@ import { SavedSearchesSmartListComponent } from './components/search/search-save
 import { LibraryListComponent } from './components/library-list/library-list.component';
 import { RepositoryViewComponent } from './components/repository-view/repository-view.component';
 
+// ↓ ADD ↓
+import { MyCustomPage } from './components/my-custom-page/my-custom-page';
+import {MyCustomPage2 } from './components/my-custom-page-2/my-custom-page-2';
+import { MyCustomPage3 } from './components/my-custom-page-3/my-custom-page-3';
+//
+
+
 export const CONTENT_ROUTES: ExtensionRoute[] = [
   {
     path: 'preview/s/:id',
@@ -341,6 +348,57 @@ export const CONTENT_LAYOUT_ROUTES: Route[] = [
           }
         ]
       },
+
+// ↓ ADD YOUR ROUTE HERE ↓
+// Added by me on 27-05-2026 — my custom page route
+
+      { 
+      path: 'my-custom-page-one',
+      children: [
+        {
+          path: '',
+          component: MyCustomPage,
+          data: {
+            title: 'APP.BROWSE.MY_CUSTOM.TITLE',
+            sortingPreferenceKey: 'custom'
+          }
+          }
+        ]
+      },
+
+      //part 2 trying self
+
+      {
+        path: 'my-custom-page-two',
+        children:[
+          {
+          path:'',
+          component: MyCustomPage2,
+          data: {
+            title: 'APP.BROWSE.MY_CUSTOM_2.TITLE',
+             sortingPreferenceKey: 'custom_2'
+          }
+        }
+        ]
+      },
+
+      {
+        path: 'my-custom-page-three',
+        children:[
+          {
+          path:'',
+          component: MyCustomPage3,
+          data: {
+            title: 'APP.BROWSE.MY_CUSTOM_3.TITLE',
+             sortingPreferenceKey: 'custom_3'
+          }
+        }
+        ]
+      },
+
+
+// ------------------
+
       {
         path: 'search',
         children: [

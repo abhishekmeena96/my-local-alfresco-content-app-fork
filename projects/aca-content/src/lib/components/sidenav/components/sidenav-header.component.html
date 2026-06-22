@@ -6,6 +6,9 @@
       (click)="toggleNavBar.emit()"
       [attr.aria-label]="'APP.TOOLTIPS.COLLAPSE_NAVIGATION' | translate"
       #toggleNavbarButton>
+      <!-- aria-label screen reader for blind user -->
+      <!-- child.html -> child.ts -> parent.ts -> parent.html (@output) -->
+      <!-- toggleNavBar is called template ref variable -->
       <img
         src="{{ logoUrl }}"
         title="{{ 'APP.TOOLTIPS.COLLAPSE_NAVIGATION' | translate }}"
@@ -18,6 +21,10 @@
       class="aca-sidenav-header-title-text"
       data-automation-id="app-sidenav-header-title-text"
       [routerLink]="landingPage">
+      <!-- traslate is used to convert key into text -->
+      <!-- [routerLink]="landingPage" this is called property binding -->
+      <!-- routerlink is the navigration directive -->
+       <!-- Directive = instruction given to HTML element. -->
       {{ appName | translate }}
     </div>
 

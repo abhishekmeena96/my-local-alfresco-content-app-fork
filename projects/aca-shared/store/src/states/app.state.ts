@@ -44,7 +44,7 @@ export const INITIAL_APP_STATE: AppState = {
   currentNodeVersion: null,
   infoDrawerOpened: false,
   infoDrawerPreview: false,
-  infoDrawerMetadataAspect: '',
+  infoDrawerMetadataAspect: '', 
   fileUploadingDialog: true,
   showLoader: false,
   repository: {
