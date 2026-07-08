@@ -66,8 +66,11 @@ export const CONTENT_ROUTES: ExtensionRoute[] = [
     ]
   },
   {
+//     The /view route is a special route that is only matched when the URL actually contains view, for example:
+// /preview/s/abc123/view
     path: 'view',
     component: ShellLayoutComponent,
+
     children: [
       {
         path: ':nodeId',

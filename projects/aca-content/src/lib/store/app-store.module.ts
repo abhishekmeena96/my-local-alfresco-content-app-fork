@@ -42,6 +42,13 @@ import {
 } from './effects';
 import { SearchAiEffects } from './effects/search-ai.effects';
 
+
+
+import { isDevMode } from '@angular/core';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+
+
+
 @NgModule({
   providers: [
     provideStore(
@@ -67,7 +74,15 @@ import { SearchAiEffects } from './effects/search-ai.effects';
       ContextMenuEffects,
       SearchAiEffects,
       RouterEffects
-    ])
+    ]),
+
+
+     provideStoreDevtools({
+      maxAge: 25,
+      logOnly: !isDevMode()
+    })
+
+
   ]
 })
 export class AppStoreModule {}

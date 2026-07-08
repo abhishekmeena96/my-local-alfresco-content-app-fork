@@ -29,16 +29,16 @@ import { AddFavoriteAction, AppStore, getAppSelection, NodeActionTypes, RemoveFa
 import { Store } from '@ngrx/store';
 import { ContentManagementService } from '../../services/content-management.service';
 
-@Injectable()
-export class FavoriteEffects {
-  private readonly store = inject(Store<AppStore>);
-  private readonly actions$ = inject(Actions);
-  private readonly content = inject(ContentManagementService);
+@Injectable()      // here injecttable mean those code is able to inject to other component or services
+export class FavoriteEffects {              //  name of class is favoriteEffects
+  private readonly store = inject(Store<AppStore>); // here we inject Store service . and appStore is the like of blueprint or interface 
+  private readonly actions$ = inject(Actions);  // action come from ngrx :- only 1 question why we used here? action is used in action.ts files
+  private readonly content = inject(ContentManagementService);  // i dont know.we will focus later 
 
-  addFavorite$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType<AddFavoriteAction>(NodeActionTypes.AddFavorite),
+  addFavorite$ = createEffect(                        // here we create effect and this is the syntax . it mean now effect function is saveinto  add favorite
+    () =>                                             // arrow function
+      this.actions$.pipe(                             // this.actions$ mean it is the observable . but dubt is why it is here ?? 
+        ofType<AddFavoriteAction>(NodeActionTypes.AddFavorite), // i dont know anything here . whu those 
         map((action) => {
           if (action.payload && action.payload.length > 0) {
             this.content.addFavorite(action.payload, action.configuration.focusedElementOnCloseSelector);

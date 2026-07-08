@@ -27,19 +27,19 @@ import { Node, RepositoryInfo, VersionEntry } from '@alfresco/js-api';
 import { AppActionTypes } from './app-action-types';
 import { ProfileState } from '@alfresco/adf-extensions';
 
-export class SetCurrentFolderAction implements Action {
+export class SetCurrentFolderAction implements Action {  //done
   readonly type = AppActionTypes.SetCurrentFolder;
 
   constructor(public payload: Node) {}
 }
 
-export class SetCurrentNodeVersionAction implements Action {
+export class SetCurrentNodeVersionAction implements Action {  //
   readonly type = AppActionTypes.SetCurrentVersion;
 
   constructor(public payload: VersionEntry) {}
 }
 
-export class SetCurrentUrlAction implements Action {
+export class SetCurrentUrlAction implements Action {     // 
   readonly type = AppActionTypes.SetCurrentUrl;
 
   constructor(public payload: string) {}
@@ -51,8 +51,8 @@ export class SetUserProfileAction implements Action {
   constructor(public payload: ProfileState) {}
 }
 
-export class ToggleInfoDrawerAction implements Action {
-  readonly type = AppActionTypes.ToggleInfoDrawer;
+export class ToggleInfoDrawerAction implements Action {  // done
+  readonly type = AppActionTypes.ToggleInfoDrawer; 
 }
 
 /** @deprecated use @alfresco/adf-content-services/DocumentListService.reload() instead */

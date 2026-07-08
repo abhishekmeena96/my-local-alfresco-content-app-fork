@@ -31,7 +31,9 @@
             [attr.title]="item.description | translate"
             [attr.data-automation-id]="item.id"
             class="aca-action-button aca-full-width"
+            
           >
+          
             <adf-icon *ngIf="item.icon" [value]="item.icon" />
             <span class="aca-action-button__label">{{ item.title | translate }}</span>
           </span>
@@ -57,4 +59,10 @@
       </li>
     </ul>
   </mat-expansion-panel>
+
+
+  
+
 </ng-container>
+
+

@@ -49,14 +49,14 @@ import { MatIconModule } from '@angular/material/icon';
   styles: [
     `
       .app-toggle-info-drawer button:focus {
-        border: 2px solid var(--theme-blue-button-color);
+        border: 12px solid var(--theme-blue-button-color);
         border-radius: 6px;
-        outline: none;
+        outline: auto;
         background-color: var(--theme-selected-background-color);
       }
     `
   ],
-  encapsulation: ViewEncapsulation.None,
+  encapsulation: ViewEncapsulation.None,     // controls css isolation ;mean css is global
   host: { class: 'app-toggle-info-drawer' }
 })
 export class ToggleInfoDrawerComponent {
@@ -69,6 +69,7 @@ export class ToggleInfoDrawerComponent {
   }
 
   onClick() {
+    console.log('TOGGLE INFO DRAWER CLICKED');
     this.store.dispatch(new ToggleInfoDrawerAction());
   }
 }

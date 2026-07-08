@@ -105,7 +105,7 @@ export class FilesComponent extends PageComponent implements OnInit, OnDestroy {
   columns: DocumentListPresetRef[] = [];
   isFilterHeaderActive = false;
 
-  private nodePath: PathElement[];
+  private nodePath: PathElement[];    //// it is used to store for breadcrub path
   private _errorTranslationKey = 'APP.MESSAGES.ERRORS.MISSING_CONTENT';
 
   @Input()
@@ -314,9 +314,9 @@ export class FilesComponent extends PageComponent implements OnInit, OnDestroy {
 
   // todo: review this approach once 5.2.3 is out
   private async updateCurrentNode(node: Node) {
-    this.nodePath = null;
+    this.nodePath = null;                     // it is used to store for breadcrub path
 
-    if (node?.path?.elements) {
+    if (node?.path?.elements) {    // ?. called optional chaining
       const elements = node.path.elements;
 
       this.nodePath = elements.map((pathElement) => {
@@ -325,6 +325,7 @@ export class FilesComponent extends PageComponent implements OnInit, OnDestroy {
 
       if (elements.length > 1) {
         if (elements[1].name === 'User Homes') {
+        
           if (!this.isAdmin) {
             elements.splice(0, 2);
           }

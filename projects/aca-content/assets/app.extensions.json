@@ -72,23 +72,23 @@
         "value": "./assets/images/colored-stars-ai.svg"
       }
     ],
-    "create": [
-      {
-        "id": "app.create.folder",
-        "order": 400,
-        "icon": "create_new_folder",
-        "title": "APP.NEW_MENU.MENU_ITEMS.CREATE_FOLDER",
-        "description": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER",
-        "description-disabled": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER_NOT_ALLOWED",
-        "actions": {
-          "click": "CREATE_FOLDER"
-        },
-        "rules": {
-          "visible": [
-            "app.isContentServiceEnabled",
-            "app.navigation.folder.canCreate"
-          ]
-        }
+      "create": [
+        {
+          "id": "app.create.folder",
+          "order": 400,
+          "icon": "create_new_folder",
+          "title": "APP.NEW_MENU.MENU_ITEMS.CREATE_FOLDER",
+          "description": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER",
+          "description-disabled": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER_NOT_ALLOWED",
+          "actions": {
+            "click": "CREATE_FOLDER"
+          },
+          "rules": {
+            "visible": [
+              "app.isContentServiceEnabled",
+              "app.navigation.folder.canCreate"
+            ]
+          }
       },
       {
         "id": "app.create.library",
@@ -279,8 +279,8 @@
             "title": "APP.NEW_MENU.MENU_ITEMS.CREATE_FOLDER",
             "description": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER",
             "description-disabled": "APP.NEW_MENU.TOOLTIPS.CREATE_FOLDER_NOT_ALLOWED",
-            "actions": {
-              "click": "CREATE_FOLDER"
+              "actions": {
+                "click": "CREATE_FOLDER"
             },
             "rules": {
               "visible": [

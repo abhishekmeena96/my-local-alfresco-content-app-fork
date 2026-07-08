@@ -32,6 +32,7 @@ import { ActiveLinkDirective } from '../directives/active-link.directive';
 import { ActionDirective } from '../directives/action.directive';
 import { MatExpansionModule } from '@angular/material/expansion';
 
+
 @Component({
   imports: [CommonModule, TranslatePipe, IconComponent, MatButtonModule, ActiveLinkDirective, ActionDirective, MatExpansionModule],
   selector: 'app-expand-menu',

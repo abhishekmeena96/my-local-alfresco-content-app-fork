@@ -31,7 +31,7 @@ import { DocumentListService } from '@alfresco/adf-content-services';
 @Injectable()
 export class AppEffects {
   actions$ = inject(Actions);
-  documentListService = inject(DocumentListService);
+  documentListService = inject(DocumentListService); 
 
   reload = createEffect(
     () =>

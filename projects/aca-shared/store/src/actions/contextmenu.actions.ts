@@ -26,17 +26,17 @@ import { Action } from '@ngrx/store';
 import { ContextMenuActionTypes } from './context-menu-action-types';
 import { ContentActionRef } from '@alfresco/adf-extensions';
 
-export class ContextMenu implements Action {
+export class ContextMenu implements Action {    //done
   readonly type = ContextMenuActionTypes.ContextMenu;
 
   constructor(public event: MouseEvent) {}
 }
 
-export class CustomContextMenu implements Action {
+export class CustomContextMenu implements Action {   //done
   readonly type = ContextMenuActionTypes.CustomContextMenu;
 
   constructor(
-    public readonly event: MouseEvent,
+    public readonly event: MouseEvent,  
     public readonly payload: ContentActionRef[] = []
   ) {}
 }

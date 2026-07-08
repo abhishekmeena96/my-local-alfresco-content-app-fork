@@ -70,14 +70,19 @@ module.exports = () => {
     colors: true,
     logLevel: constants.LOG_INFO,
     autoWatch: true,
-    browsers: ['ChromeHeadless'],
+    browsers: ['Chrome'], // chromeHeadless
+    singleRun: false,
+      // singleRun: true,
+
+
+
     customLaunchers: {
       ChromeHeadless: {
         base: 'Chrome',
         flags: ['--no-sandbox', '--headless', '--disable-gpu', '--remote-debugging-port=9222']
       }
     },
-    singleRun: true,
+  
     restartOnFileChange: true,
     // workaround for alfresco-js-api builds
     webpack: { node: { fs: 'empty' } }
